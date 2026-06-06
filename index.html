@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Software Engineer portfolio — websites, mobile apps, SaaS products, dashboards, APIs and modern digital experiences." />
+  <title>Mohamed Bourezzoug — Software Engineer</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="translations.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Instrument Serif', 'serif'],
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            paper: '#f4f1ea',
+            ink: '#111111',
+            muted: '#6f6a61',
+            line: '#d8d2c6',
+            acid: '#d7ff3f',
+            blue: '#1f4bff',
+            clay: '#d96b43',
+          },
+          boxShadow: {
+            hard: '8px 8px 0 #111111',
+            hardSm: '4px 4px 0 #111111',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    ::selection { background: #d7ff3f; color: #111; }
+
+    body {
+      background: #f4f1ea;
+      color: #111111;
+    }
+
+    .grain::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: .075;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    .drag-card {
+      transform: rotate(var(--rotate));
+    }
+
+    .ticker-track {
+      animation: ticker 22s linear infinite;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body class="grain overflow-x-hidden" x-data="portfolio()" :class="lang === 'ar' ? 'font-cairo' : 'font-sans'" :dir="lang === 'ar' ? 'rtl' : 'ltr'">
+  <!-- Cursor label -->
+  <div class="pointer-events-none fixed left-0 top-0 z-50 hidden rounded-full border border-ink bg-acid px-3 py-1 text-xs font-black uppercase tracking-wide text-ink mix-blend-normal lg:block"
+       x-show="cursor.show"
+       x-transition.opacity
+       :style="`transform: translate(${cursor.x + 18}px, ${cursor.y + 18}px)`"
+       x-text="cursor.text">
+  </div>
+
+  <!-- Header -->
+  <header class="fixed inset-x-0 top-0 z-40 border-b border-ink bg-paper/85 backdrop-blur-xl">
+    <nav class="mx-auto flex max-w-[1500px] items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <a href="#top" class="group flex items-center gap-3">
+        <span class="grid h-10 w-10 place-items-center rounded-full border border-ink bg-ink text-sm font-black text-paper transition group-hover:bg-acid group-hover:text-ink">MB</span>
+        <span class="text-sm font-black uppercase leading-none tracking-[-0.03em]" x-html="lang === 'ar' ? 'محمد<br>بورزوك' : 'Mohamed<br>Bourezzoug'">Mohamed<br>Bourezzoug</span>
+      </a>
+
+      <div class="hidden items-center gap-1 rounded-full border border-ink bg-paper p-1 text-xs font-black uppercase tracking-wide md:flex">
+        <a href="#work" class="rounded-full px-4 py-2 hover:bg-ink hover:text-paper" x-text="t('navWork')">Work</a>
+        <a href="#stack" class="rounded-full px-4 py-2 hover:bg-ink hover:text-paper" x-text="t('navStack')">Stack</a>
+        <a href="#experience" class="rounded-full px-4 py-2 hover:bg-ink hover:text-paper" x-text="t('navExperience')">Experience</a>
+        <a href="#story" class="rounded-full px-4 py-2 hover:bg-ink hover:text-paper" x-text="t('navStory')">Story</a>
+        <a href="#contact" class="rounded-full px-4 py-2 hover:bg-ink hover:text-paper" x-text="t('navContact')">Contact</a>
+      </div>
+
+      <div class="hidden items-center gap-3 md:flex">
+        <a href="/cv.pdf" download class="rounded-full border border-ink bg-acid px-5 py-2.5 text-xs font-black uppercase tracking-wide text-ink shadow-hardSm transition hover:-translate-x-0.5 hover:-translate-y-0.5" x-text="t('downloadCv')">
+          Download CV
+        </a>
+        
+        <!-- Language Switcher Desktop -->
+        <div class="flex items-center gap-1 rounded-full border border-ink bg-paper p-1 text-[10px] font-black uppercase">
+          <button @click="lang = 'en'" :class="lang === 'en' ? 'bg-ink text-paper' : 'hover:bg-ink/10'" class="rounded-full px-2 py-1 transition-colors">EN</button>
+          <button @click="lang = 'fr'" :class="lang === 'fr' ? 'bg-ink text-paper' : 'hover:bg-ink/10'" class="rounded-full px-2 py-1 transition-colors">FR</button>
+          <button @click="lang = 'ar'" :class="lang === 'ar' ? 'bg-ink text-paper' : 'hover:bg-ink/10'" class="rounded-full px-2 py-1 transition-colors">AR</button>
+        </div>
+      </div>
+
+      <button @click="menu = !menu" class="grid h-10 w-10 place-items-center rounded-full border border-ink md:hidden" aria-label="Toggle mobile menu">
+        <span class="text-lg font-black" x-text="menu ? '×' : '+'"></span>
+      </button>
+    </nav>
+
+    <div x-show="menu" x-transition class="border-t border-ink bg-paper px-4 py-4 md:hidden">
+      <div class="grid gap-2 text-2xl font-black tracking-tight">
+        <a @click="menu = false" href="#work" x-text="t('navWork')">Work</a>
+        <a @click="menu = false" href="#stack" x-text="t('navStack')">Stack</a>
+        <a @click="menu = false" href="#experience" x-text="t('navExperience')">Experience</a>
+        <a @click="menu = false" href="#story" x-text="t('navStory')">Story</a>
+        <a @click="menu = false" href="#contact" x-text="t('navContact')">Contact</a>
+        <a @click="menu = false" href="/cv.pdf" download x-text="t('downloadCv')">Download CV</a>
+      </div>
+      <!-- Language Switcher Mobile -->
+      <div class="mt-4 flex items-center gap-2 border-t border-ink pt-4">
+        <button @click="lang = 'en'; menu = false" :class="lang === 'en' ? 'bg-ink text-paper' : 'bg-paper text-ink'" class="border border-ink rounded-full px-4 py-2 text-xs font-black uppercase transition-colors">EN</button>
+        <button @click="lang = 'fr'; menu = false" :class="lang === 'fr' ? 'bg-ink text-paper' : 'bg-paper text-ink'" class="border border-ink rounded-full px-4 py-2 text-xs font-black uppercase transition-colors">FR</button>
+        <button @click="lang = 'ar'; menu = false" :class="lang === 'ar' ? 'bg-ink text-paper' : 'bg-paper text-ink'" class="border border-ink rounded-full px-4 py-2 text-xs font-black uppercase transition-colors">AR</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="relative min-h-screen overflow-hidden border-b border-ink bg-paper px-4 pt-28 sm:px-6 lg:px-8">
+      <div class="absolute inset-0 opacity-[0.04]" aria-hidden="true">
+        <div class="h-full w-full" style="background-image: linear-gradient(#111 1px, transparent 1px), linear-gradient(90deg, #111 1px, transparent 1px); background-size: 52px 52px;"></div>
+      </div>
+
+      <div class="relative mx-auto grid min-h-[calc(100vh-7rem)] max-w-[1500px] items-center gap-12 py-10 lg:grid-cols-[0.95fr_1.05fr]">
+        <!-- Left copy -->
+        <div class="max-w-3xl">
+          <div class="mb-6 inline-flex border border-ink bg-acid px-4 py-2 text-[11px] font-black uppercase tracking-wide shadow-hardSm" x-text="t('available')">
+            Available for software engineer roles
+          </div>
+
+          <h1 class="text-5xl font-black leading-[0.94] tracking-[-0.065em] sm:text-6xl lg:text-7xl xl:text-8xl">
+            <span x-text="lang === 'ar' ? 'محمد بورزوك' : 'Mohamed Bourezzoug'">Mohamed Bourezzoug</span><br>
+            <span class="font-serif font-normal italic tracking-[-0.035em]" x-text="t('heroTitle2')">Software Engineer</span>
+          </h1>
+
+          <p class="mt-7 max-w-2xl text-lg font-semibold leading-8 text-muted" x-text="t('heroSub')">
+            I build modern web apps, mobile workflows, backend systems, dashboards, APIs, and data-driven tools.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#work" class="border border-ink bg-ink px-6 py-4 text-xs font-black uppercase tracking-wide text-paper shadow-hardSm transition hover:-translate-x-1 hover:-translate-y-1" x-text="t('btnProjects')">
+              View projects
+            </a>
+            <a href="/cv.pdf" download class="border border-ink bg-acid px-6 py-4 text-xs font-black uppercase tracking-wide shadow-hardSm transition hover:-translate-x-1 hover:-translate-y-1" x-text="t('downloadCv')">
+              Download CV
+            </a>
+            <a href="#contact" class="border border-ink bg-paper px-6 py-4 text-xs font-black uppercase tracking-wide shadow-hardSm transition hover:-translate-x-1 hover:-translate-y-1 hover:bg-ink hover:text-paper" x-text="t('btnContact')">
+              Contact
+            </a>
+          </div>
+        </div>
+
+        <!-- Right visual -->
+        <div class="relative">
+          <div class="relative border border-ink bg-[#e9e1d4] p-4 shadow-hard sm:p-6">
+            <div class="mb-4 flex items-center justify-between border border-ink bg-paper px-4 py-3">
+              <div class="flex items-center gap-2">
+                <span class="h-3 w-3 rounded-full border border-ink bg-clay"></span>
+                <span class="h-3 w-3 rounded-full border border-ink bg-acid"></span>
+                <span class="h-3 w-3 rounded-full border border-ink bg-blue"></span>
+              </div>
+              <span class="text-[10px] font-black uppercase tracking-wide text-muted" x-text="t('devCardLabel')">developer.card</span>
+            </div>
+
+            <div class="border border-ink bg-paper p-5 sm:p-7">
+              <div class="flex items-start justify-between gap-6">
+                <div>
+                  <p class="text-xs font-black uppercase tracking-wide text-muted" x-text="t('devCardRole')">Software Engineer</p>
+                  <h2 class="mt-4 max-w-lg text-4xl font-black leading-none tracking-[-0.055em] sm:text-5xl" x-text="t('devCardTitle')">
+                    Full-stack web, mobile, data and AI products.
+                  </h2>
+                </div>
+                <span class="hidden rounded-full border border-ink bg-acid px-3 py-1 text-[10px] font-black uppercase sm:inline-flex" x-text="t('devCardStatus')">
+                  open
+                </span>
+              </div>
+
+              <div class="mt-8 grid gap-3 sm:grid-cols-2">
+                <div class="border border-ink bg-acid p-4">
+                  <p class="text-[10px] font-black uppercase" x-text="t('devCardFrontend')">Frontend</p>
+                  <p class="mt-3 text-sm font-black leading-5">HTML • Tailwind<br>Alpine.js • React</p>
+                </div>
+                <div class="border border-ink bg-[#fffaf0] p-4">
+                  <p class="text-[10px] font-black uppercase text-muted" x-text="t('devCardBackend')">Backend</p>
+                  <p class="mt-3 text-sm font-black leading-5">Laravel • PHP<br>Java • Spring Boot</p>
+                </div>
+                <div class="border border-ink bg-[#fffaf0] p-4">
+                  <p class="text-[10px] font-black uppercase text-muted" x-text="t('devCardData')">Data & SQL</p>
+                  <p class="mt-3 text-sm font-black leading-5">Python • Pandas<br>NumPy • Matplotlib</p>
+                </div>
+                <div class="border border-ink bg-ink p-4 text-paper">
+                  <p class="text-[10px] font-black uppercase text-paper/60" x-text="t('devCardAI')">AI & Automation</p>
+                  <p class="mt-3 text-sm font-black leading-5">LLM Integration • Fine-Tuning<br>n8n • Git • Deploy</p>
+                </div>
+              </div>
+
+              <div class="mt-8 border-t border-ink pt-5">
+                <p class="max-w-xl text-sm font-semibold leading-7 text-muted" x-text="t('devCardFooter')">
+                  I build complete digital products: clean interfaces, backend systems, APIs, databases, dashboards, mobile workflows, and practical AI/data features.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="absolute -bottom-5 hidden border border-ink bg-clay px-5 py-3 text-xs font-black uppercase tracking-wide text-paper shadow-hardSm sm:block"
+               :class="lang === 'ar' ? '-right-3 rotate-[2deg]' : '-left-3 rotate-[-2deg]'"
+               x-text="t('devCardTape')">
+            Web • Mobile • Data • AI • APIs
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ticker -->
+    <section class="overflow-hidden border-b border-ink bg-ink py-4 text-paper" dir="ltr">
+      <div class="ticker-track flex w-max gap-10 whitespace-nowrap text-4xl font-black uppercase tracking-[-0.05em] sm:text-6xl">
+        <span>Laravel</span><span>•</span><span>Tailwind</span><span>•</span><span>Alpine.js</span><span>•</span><span>React</span><span>•</span><span>APIs</span><span>•</span><span>Mobile Apps</span><span>•</span><span>Python</span><span>•</span><span>Spring Boot</span><span>•</span><span>SQL</span><span>•</span><span>AI / LLMs</span><span>•</span>
+        <span>Laravel</span><span>•</span><span>Tailwind</span><span>•</span><span>Alpine.js</span><span>•</span><span>React</span><span>•</span><span>APIs</span><span>•</span><span>Mobile Apps</span><span>•</span><span>Python</span><span>•</span><span>Spring Boot</span><span>•</span><span>SQL</span><span>•</span><span>AI / LLMs</span><span>•</span>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section id="work" class="border-b border-ink px-4 py-20 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-[1500px]">
+        <div class="mb-12 grid gap-6 lg:grid-cols-[.9fr_1.1fr] lg:items-end">
+          <div>
+            <p class="mb-3 text-xs font-black uppercase tracking-[0.2em] text-muted" x-text="t('projectsHeaderLabel')">Selected projects</p>
+            <h2 class="font-serif text-6xl leading-none tracking-tight sm:text-8xl lg:text-9xl" x-text="t('projectsHeaderTitle')">Real websites. Real apps.</h2>
+          </div>
+          <p class="max-w-2xl text-lg font-medium leading-8 text-muted lg:ml-auto rtl:lg:ml-0 rtl:lg:mr-auto" x-text="t('projectsHeaderSub')">
+            A selection of websites, business platforms, e-commerce stores, and mobile app work. Each project card is ready for a real screenshot instead of abstract placeholders.
+          </p>
+        </div>
+
+        <div class="grid gap-px overflow-hidden border border-ink bg-ink lg:grid-cols-2">
+          <template x-for="project in projects" :key="project.title">
+            <button type="button"
+                    @click="selectedProject = project"
+                    class="group bg-paper p-5 text-left rtl:text-right transition hover:bg-[#fffdf7] sm:p-8"
+                    @mouseenter="showCursor(t('projectViewDetails'))"
+                    @mousemove="moveCursor($event)"
+                    @mouseleave="hideCursor()">
+              <div class="space-y-6">
+                <div class="relative border border-ink bg-[#e8e0d1] p-3 sm:p-4">
+                  <div class="absolute inset-0 opacity-30" :class="project.bg"></div>
+                  <div class="relative grid min-h-[260px] place-items-center bg-[#fffaf0] p-2 transition duration-500 group-hover:-rotate-1 group-hover:scale-[1.01] sm:min-h-[320px] lg:min-h-[400px]">
+                    <img :src="project.image" :alt="project.alt" loading="lazy" class="max-h-[620px] w-full object-contain object-center transition duration-500 group-hover:scale-[1.015]" @error="$event.target.style.display='none'; $event.target.nextElementSibling.style.display='grid'">
+                    <div class="hidden absolute inset-0 place-items-center p-6 text-center" :class="project.block">
+                      <div>
+                        <p class="text-[10px] font-black uppercase tracking-[0.2em] text-muted" x-text="t('projectScreenshotMissing')">Screenshot missing</p>
+                        <p class="mt-3 text-3xl font-black leading-none tracking-[-0.05em]" x-text="project.title"></p>
+                        <p class="mt-3 text-xs font-black uppercase" x-text="project.screen"></p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="mb-5 flex flex-wrap gap-2">
+                    <template x-for="tag in project.tags" :key="tag">
+                      <span class="rounded-full border border-ink px-3 py-1 text-[11px] font-black uppercase tracking-wide" x-text="tag"></span>
+                    </template>
+                  </div>
+                  <p class="mb-3 text-xs font-black uppercase tracking-[0.18em] text-muted" x-text="project.type[lang]"></p>
+                  <h3 class="text-4xl font-black leading-none tracking-[-0.055em] sm:text-5xl" x-text="project.title"></h3>
+                  <p class="mt-5 max-w-2xl text-sm font-medium leading-7 text-muted" x-text="project.short[lang]"></p>
+
+                  <div class="mt-8 flex items-center justify-between border-t border-ink pt-4">
+                    <span class="text-xs font-black uppercase tracking-wide" x-text="project.year[lang]"></span>
+                    <span class="text-xs font-black uppercase tracking-wide underline decoration-2 underline-offset-4" x-text="t('projectViewDetails')">View details</span>
+                  </div>
+                </div>
+              </div>
+            </button>
+          </template>
+        </div>
+      </div>
+
+      <!-- Project Details Modal -->
+      <div x-show="selectedProject" x-transition.opacity class="fixed inset-0 z-50 grid place-items-center bg-ink/70 px-4 py-8" style="display: none;">
+        <div @click.outside="selectedProject = null" class="max-h-[92vh] w-full max-w-7xl overflow-y-auto border border-ink bg-paper p-4 shadow-hard sm:p-6 lg:p-8">
+          <div class="mb-6 flex items-start justify-between gap-6 border-b border-ink pb-5">
+            <div>
+              <p class="text-xs font-black uppercase tracking-[0.2em] text-muted" x-text="selectedProject?.type[lang]"></p>
+              <h3 class="mt-3 text-4xl font-black leading-none tracking-[-0.055em] sm:text-6xl" x-text="selectedProject?.title"></h3>
+            </div>
+            <button @click="selectedProject = null" class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink bg-acid text-xl font-black" x-text="t('projectModalClose')">×</button>
+          </div>
+
+          <div class="mb-8 overflow-hidden bg-[#fffaf0] p-0 sm:p-0">
+            <img :src="selectedProject?.image" :alt="selectedProject?.alt" loading="lazy" class="max-h-[72vh] w-full object-contain object-center">
+          </div>
+
+          <div class="grid gap-8 lg:grid-cols-[1.15fr_.85fr]">
+            <div>
+              <p class="text-lg font-semibold leading-8 text-muted" x-text="selectedProject?.description[lang]"></p>
+
+              <div class="mt-8 border border-ink bg-[#fffaf0] p-5">
+                <p class="mb-4 text-xs font-black uppercase tracking-wide text-muted" x-text="t('projectModalKeyWork')">Key work</p>
+                <ul class="space-y-3 text-sm font-semibold leading-6 text-ink">
+                  <template x-for="point in selectedProject?.points[lang]" :key="point">
+                    <li class="flex gap-3">
+                      <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-ink"></span>
+                      <span x-text="point"></span>
+                    </li>
+                  </template>
+                </ul>
+              </div>
+            </div>
+
+            <div class="space-y-5">
+              <div class="border border-ink bg-acid p-5">
+                <p class="text-xs font-black uppercase tracking-wide" x-text="t('projectModalTech')">Technologies</p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <template x-for="tech in selectedProject?.tech" :key="tech">
+                    <span class="border border-ink bg-paper px-3 py-1 text-[10px] font-black uppercase" x-text="tech"></span>
+                  </template>
+                </div>
+              </div>
+
+              <div class="border border-ink bg-paper p-5">
+                <p class="text-xs font-black uppercase tracking-wide text-muted" x-text="t('projectModalWebsite')">Website</p>
+                <a :href="selectedProject?.url" target="_blank" class="mt-3 block break-all text-xl font-black leading-tight underline decoration-2 underline-offset-4" x-text="selectedProject?.urlLabel"></a>
+              </div>
+
+              <div class="border border-ink bg-ink p-5 text-paper">
+                <p class="text-xs font-black uppercase tracking-wide text-paper/60" x-text="t('projectModalRole')">Role</p>
+                <p class="mt-3 text-2xl font-black leading-none tracking-[-0.04em]" x-text="selectedProject?.role[lang]"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stack -->
+    <section id="stack" class="border-b border-ink px-4 py-20 sm:px-6 lg:px-8">
+      <div class="mx-auto grid max-w-[1500px] gap-12 lg:grid-cols-[.8fr_1.2fr]">
+        <div>
+          <p class="mb-3 text-xs font-black uppercase tracking-[0.2em] text-muted" x-text="t('stackHeaderLabel')">Stack & strengths</p>
+          <h2 class="font-serif text-6xl leading-none tracking-tight sm:text-8xl" x-text="t('stackHeaderTitle')">What I bring to a team.</h2>
+          <p class="mt-6 max-w-xl text-lg font-medium leading-8 text-muted" x-text="t('stackHeaderSub')">
+            A full-stack computer science profile with hands-on experience in web apps, mobile apps, backend systems, databases, data projects, and AI integrations.
+          </p>
+        </div>
+
+        <div class="grid border border-ink bg-ink sm:grid-cols-2">
+          <template x-for="item in stack" :key="item.no">
+            <div class="border border-ink bg-paper p-6 sm:p-8">
+              <p class="text-5xl font-black tracking-tighter" x-text="item.no"></p>
+              <h3 class="mt-8 text-2xl font-black tracking-tight" x-text="item.title[lang]"></h3>
+              <p class="mt-4 text-sm font-medium leading-7 text-muted" x-text="item.text[lang]"></p>
+              <div class="mt-6 flex flex-wrap gap-2">
+                <template x-for="tool in item.tools" :key="tool">
+                  <span class="rounded-full border border-ink bg-[#fffaf0] px-3 py-1 text-[11px] font-black uppercase" x-text="tool"></span>
+                </template>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Experience -->
+    <section id="experience" class="border-b border-ink bg-[#fffaf0] px-4 py-20 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-[1500px]">
+        <div class="mb-12 grid gap-6 lg:grid-cols-[.85fr_1.15fr] lg:items-end">
+          <div>
+            <p class="mb-3 text-xs font-black uppercase tracking-[0.2em] text-muted" x-text="t('expHeaderLabel')">Education & experience</p>
+            <h2 class="font-serif text-6xl leading-none tracking-tight sm:text-8xl" x-text="t('expHeaderTitle')">Built through study and real work.</h2>
+          </div>
+          <p class="max-w-2xl text-lg font-medium leading-8 text-muted lg:ml-auto rtl:lg:ml-0 rtl:lg:mr-auto" x-text="t('expHeaderSub')">
+            Computer science studies, agency experience, freelance projects, and production work across web platforms, mobile apps, dashboards, and technical integrations.
+          </p>
+        </div>
+
+        <div class="grid gap-px overflow-hidden border border-ink bg-ink lg:grid-cols-2">
+          <div class="bg-paper p-6 sm:p-8">
+            <div class="mb-8 flex items-center justify-between border-b border-ink pb-4">
+              <h3 class="text-3xl font-black tracking-[-0.04em]" x-text="t('expEducation')">Education</h3>
+              <span class="rounded-full border border-ink bg-acid px-3 py-1 text-[10px] font-black uppercase" x-text="t('expEducationSub')">CS path</span>
+            </div>
+
+            <div class="space-y-6">
+              <article class="border-l-4 rtl:border-l-0 rtl:border-r-4 border-ink pl-5 rtl:pl-0 rtl:pr-5">
+                <p class="text-xs font-black uppercase tracking-wide text-muted" x-text="t('eduMasterDate')">2024 — 2026 · Mohammédia</p>
+                <h4 class="mt-2 text-xl font-black leading-tight" x-text="t('eduMasterTitle')">Master in Computer Engineering, Big Data & Cloud Computing</h4>
+                <p class="mt-2 text-sm font-semibold leading-6 text-muted" x-text="t('eduMasterDesc')">ENSET — École Normale Supérieure de l'Enseignement Technique</p>
+              </article>
+
+              <article class="border-l-4 rtl:border-l-0 rtl:border-r-4 border-ink pl-5 rtl:pl-0 rtl:pr-5">
+                <p class="text-xs font-black uppercase tracking-wide text-muted" x-text="t('eduBachDate')">2022 — 2023 · Paris</p>
+                <h4 class="mt-2 text-xl font-black leading-tight" x-text="t('eduBachTitle')">Professional Bachelor in Web Application Development & Mobile Technologies</h4>
+                <p class="mt-2 text-sm font-semibold leading-6 text-muted" x-text="t('eduBachDesc')">Université Sorbonne Paris Nord</p>
+              </article>
+
+              <article class="border-l-4 rtl:border-l-0 rtl:border-r-4 border-ink pl-5 rtl:pl-0 rtl:pr-5">
+                <p class="text-xs font-black uppercase tracking-wide text-muted" x-text="t('eduTechDate')">2020 — 2022 · Casablanca</p>
+                <h4 class="mt-2 text-xl font-black leading-tight" x-text="t('eduTechTitle')">Specialized Technician in Software Development</h4>
+                <p class="mt-2 text-sm font-semibold leading-6 text-muted" x-text="t('eduTechDesc')">Eurelec — Institut Européen d'Électronique et d'Informatique au Maroc</p>
+              </article>
+            </div>
+
+            <!-- Certifications Subsection -->
+            <div class="mt-12 mb-8 flex items-center justify-between border-b border-ink pb-4">
+              <h3 class="text-3xl font-black tracking-[-0.04em]" x-text="t('expCertifications')">Certifications</h3>
+            </div>
+
+            <div class="space-y-6">
+              <template x-for="cert in certifications" :key="cert.title.en">
+                <article class="border-l-4 rtl:border-l-0 rtl:border-r-4 border-ink pl-5 rtl:pl-0 rtl:pr-5">
+                  <p class="text-xs font-black uppercase tracking-wide text-muted" x-text="cert.date[lang]"></p>
+                  <h4 class="mt-2 text-xl font-black leading-tight" x-text="cert.title[lang]"></h4>
+                  <p class="mt-2 text-sm font-semibold leading-6 text-muted" x-text="cert.issuer[lang]"></p>
+                </article>
+              </template>
+            </div>
+          </div>
+
+          <div class="bg-paper p-6 sm:p-8">
+            <div class="mb-8 flex items-center justify-between border-b border-ink pb-4">
+              <h3 class="text-3xl font-black tracking-[-0.04em]" x-text="t('expExperience')">Experience</h3>
+              <span class="rounded-full border border-ink bg-acid px-3 py-1 text-[10px] font-black uppercase" x-text="t('expExperienceSub')">Real work</span>
+            </div>
+
+            <div class="space-y-6">
+              <article class="border-l-4 rtl:border-l-0 rtl:border-r-4 border-ink pl-5 rtl:pl-0 rtl:pr-5">
+                <p class="text-xs font-black uppercase tracking-wide text-muted" x-text="t('expFreelanceDate')">01/2026 — Present · Remote / Freelance</p>
+                <h4 class="mt-2 text-xl font-black leading-tight" x-text="t('expFreelanceTitle')">Freelance Full Stack Developer</h4>
+                <p class="mt-2 text-sm font-semibold leading-6 text-muted" x-text="t('expFreelanceDesc')">
+                  Delivered custom client websites and complete digital products including e-commerce stores, company websites, digital agency websites, WordPress themes, responsive interfaces, and tailored integrations.
+                </p>
+              </article>
+
+              <article class="border-l-4 rtl:border-l-0 rtl:border-r-4 border-ink pl-5 rtl:pl-0 rtl:pr-5">
+                <p class="text-xs font-black uppercase tracking-wide text-muted" x-text="t('expWibdayDate')">07/2023 — 11/2025 · Casablanca</p>
+                <h4 class="mt-2 text-xl font-black leading-tight" x-text="t('expWibdayTitle')">Full Stack Developer — Agence Wibday</h4>
+                <p class="mt-2 text-sm font-semibold leading-6 text-muted" x-text="t('expWibdayDesc')">
+                  Development and maintenance of high-traffic web platforms, including one with more than 45,000 monthly visitors. Worked on web platforms, mobile app development, newsletters, performance, SEO, automation tools, and technical modernization.
+                </p>
+              </article>
+
+              <article class="border-l-4 rtl:border-l-0 rtl:border-r-4 border-ink pl-5 rtl:pl-0 rtl:pr-5">
+                <p class="text-xs font-black uppercase tracking-wide text-muted" x-text="t('expInternDate')">01/2023 — 07/2023 · Casablanca</p>
+                <h4 class="mt-2 text-xl font-black leading-tight" x-text="t('expInternTitle')">Web Development Intern — Agence Wibday</h4>
+                <p class="mt-2 text-sm font-semibold leading-6 text-muted" x-text="t('expInternDesc')">
+                  Built Goal.ma, a dynamic sports news platform, with admin dashboard, banner management, content management, backend categories/articles/media, and responsive frontend integration.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section id="story" class="border-b border-ink bg-ink px-4 py-20 text-paper sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-[1500px]">
+        <div class="grid gap-12 lg:grid-cols-[1fr_1fr]">
+          <div>
+            <p class="mb-3 text-xs font-black uppercase tracking-[0.2em] text-paper/60" x-text="t('storyHeaderLabel')">About me</p>
+            <h2 class="font-serif text-6xl leading-none tracking-tight sm:text-8xl" x-text="t('storyHeaderTitle')">Developer with builder energy.</h2>
+          </div>
+          <div class="space-y-6 text-xl font-medium leading-9 text-paper/75">
+            <p x-text="t('storyText1')">
+              I’m Mohamed Bourezzoug, a full-stack developer and computer science student currently pursuing a Master’s in Computer Engineering, Big Data and Cloud Computing at ENSET Mohammédia.
+            </p>
+            <p x-text="t('storyText2')">
+              My background combines real professional experience, freelance client work, web and mobile development, backend systems, data skills, and AI integrations. I enjoy building complete products, from clean interfaces to APIs, databases, dashboards, and deployment.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-16 grid gap-px overflow-hidden border border-paper/25 bg-paper/25 md:grid-cols-3">
+          <div class="bg-ink p-6 sm:p-8">
+            <p class="text-xs font-black uppercase tracking-wide text-acid" x-text="t('storyLookingTitle')">Looking for</p>
+            <p class="mt-3 text-3xl font-black tracking-tighter" x-text="t('storyLookingVal')">Full Stack Developer role</p>
+          </div>
+          <div class="bg-ink p-6 sm:p-8">
+            <p class="text-xs font-black uppercase tracking-wide text-acid" x-text="t('storyGoodTitle')">Good at</p>
+            <p class="mt-3 text-3xl font-black tracking-tighter" x-text="t('storyGoodVal')">Shipping practical web products</p>
+          </div>
+          <div class="bg-ink p-6 sm:p-8">
+            <p class="text-xs font-black uppercase tracking-wide text-acid" x-text="t('storyStyleTitle')">Style</p>
+            <p class="mt-3 text-3xl font-black tracking-tighter" x-text="t('storyStyleVal')">Clean systems + bold interfaces</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="px-4 py-20 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-[1500px]">
+        <div class="border border-ink bg-acid p-6 shadow-hard sm:p-10 lg:p-14">
+          <div class="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+            <div>
+              <p class="mb-4 text-xs font-black uppercase tracking-[0.2em]" x-text="t('contactHeaderLabel')">Contact</p>
+              <h2 class="max-w-5xl text-6xl font-black leading-[.85] tracking-[-0.07em] sm:text-8xl lg:text-9xl" x-text="t('contactHeaderTitle')">
+                Let’s build something useful.
+              </h2>
+
+              <p class="mt-8 max-w-xl text-lg font-bold leading-8" x-text="t('contactHeaderSub')">
+                Open to software engineering roles, freelance projects, agencies, startups, and teams that need a developer who can build from frontend to backend.
+              </p>
+
+              <div class="mt-8 grid gap-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+                <a href="mailto:bourezzoug.simo@gmail.com" class="border border-ink bg-ink px-5 py-4 text-center text-xs font-black uppercase tracking-wide text-paper transition hover:-translate-y-1" x-text="lang === 'ar' ? 'البريد الإلكتروني' : 'Email'">Email</a>
+                <a href="https://www.linkedin.com/in/mohamed-bourezzoug/" target="_blank" class="border border-ink bg-paper px-5 py-4 text-center text-xs font-black uppercase tracking-wide transition hover:-translate-y-1">LinkedIn</a>
+                <a href="https://github.com/Bourezzoug" target="_blank" class="border border-ink bg-paper px-5 py-4 text-center text-xs font-black uppercase tracking-wide transition hover:-translate-y-1">GitHub</a>
+              </div>
+            </div>
+
+            <form @submit.prevent="sendEmail($event)" class="border border-ink bg-paper p-5 shadow-hardSm sm:p-7">
+              <div class="mb-6">
+                <p class="text-xs font-black uppercase tracking-[0.2em] text-muted" x-text="t('contactFormTitle')">Send a message</p>
+                <h3 class="mt-3 text-4xl font-black leading-none tracking-[-0.055em]" x-text="t('contactFormSub')">Contact me directly</h3>
+              </div>
+
+              <div class="grid gap-4">
+                <div>
+                  <label for="name" class="mb-2 block text-xs font-black uppercase tracking-wide" x-text="t('contactLabelName')">Full name</label>
+                  <input id="name" type="text" name="name" required :placeholder="t('contactPlaceholderName')" class="w-full border border-ink bg-[#fffaf0] px-4 py-4 text-sm font-bold outline-none transition placeholder:text-muted focus:bg-acid">
+                </div>
+
+                <div>
+                  <label for="email" class="mb-2 block text-xs font-black uppercase tracking-wide" x-text="t('contactLabelEmail')">Email</label>
+                  <input id="email" type="email" name="email" required :placeholder="t('contactPlaceholderEmail')" class="w-full border border-ink bg-[#fffaf0] px-4 py-4 text-sm font-bold outline-none transition placeholder:text-muted focus:bg-acid">
+                </div>
+
+                <div>
+                  <label for="subject" class="mb-2 block text-xs font-black uppercase tracking-wide" x-text="t('contactLabelSubject')">Subject</label>
+                  <input id="subject" type="text" name="subject" required :placeholder="t('contactPlaceholderSubject')" class="w-full border border-ink bg-[#fffaf0] px-4 py-4 text-sm font-bold outline-none transition placeholder:text-muted focus:bg-acid">
+                </div>
+
+                <div>
+                  <label for="message" class="mb-2 block text-xs font-black uppercase tracking-wide" x-text="t('contactLabelMessage')">Message</label>
+                  <textarea id="message" name="message" rows="6" required :placeholder="t('contactPlaceholderMessage')" class="w-full resize-none border border-ink bg-[#fffaf0] px-4 py-4 text-sm font-bold outline-none transition placeholder:text-muted focus:bg-acid"></textarea>
+                </div>
+
+                <button type="submit" class="mt-2 border border-ink bg-ink px-6 py-4 text-xs font-black uppercase tracking-wide text-paper shadow-hardSm transition hover:-translate-x-1 hover:-translate-y-1 hover:bg-acid hover:text-ink" x-text="t('contactBtnSend')">
+                  Send message
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-ink px-4 py-7 sm:px-6 lg:px-8">
+    <div class="mx-auto flex max-w-[1500px] flex-col justify-between gap-3 text-xs font-black uppercase tracking-wide text-muted sm:flex-row">
+      <p x-text="t('footerCopyright')">© 2026 Mohamed Bourezzoug — Software Engineer</p>
+    </div>
+  </footer>
+
+  <script>
+    function portfolio() {
+      return {
+        lang: 'en',
+        menu: false,
+        cursor: {
+          show: false,
+          text: 'View',
+          x: 0,
+          y: 0,
+        },
+        showCursor(text) {
+          this.cursor.text = text;
+          this.cursor.show = true;
+        },
+        moveCursor(event) {
+          this.cursor.x = event.clientX;
+          this.cursor.y = event.clientY;
+        },
+        hideCursor() {
+          this.cursor.show = false;
+        },
+        sendEmail(event) {
+          const form = event.target;
+          const name = form.name.value;
+          const email = form.email.value;
+          const subject = form.subject.value;
+          const message = form.message.value;
+          
+          const mailtoUrl = `mailto:bourezzoug.simo@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message)}`;
+          window.location.href = mailtoUrl;
+        },
+        t(key) {
+          return window.portfolioTranslations[this.lang][key] || window.portfolioTranslations['en'][key] || '';
+        },
+        projects: window.portfolioProjects,
+        selectedProject: null,
+        stack: window.portfolioStack,
+        certifications: window.portfolioCertifications
+      }
+    }
+  </script>
+</body>
+</html>
