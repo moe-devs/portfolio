@@ -111,8 +111,8 @@
       </div>
 
       <div class="hidden items-center gap-3 md:flex">
-        <a href="/cv.pdf" download class="rounded-full border border-ink bg-acid px-5 py-2.5 text-xs font-black uppercase tracking-wide text-ink shadow-hardSm transition hover:-translate-x-0.5 hover:-translate-y-0.5" x-text="t('downloadCv')">
-          Download CV
+        <a href="cv.pdf" target="_blank" class="rounded-full border border-ink bg-acid px-5 py-2.5 text-xs font-black uppercase tracking-wide text-ink shadow-hardSm transition hover:-translate-x-0.5 hover:-translate-y-0.5" x-text="t('downloadCv')">
+          View CV
         </a>
         
         <!-- Language Switcher Desktop -->
@@ -135,7 +135,7 @@
         <a @click="menu = false" href="#experience" x-text="t('navExperience')">Experience</a>
         <a @click="menu = false" href="#story" x-text="t('navStory')">Story</a>
         <a @click="menu = false" href="#contact" x-text="t('navContact')">Contact</a>
-        <a @click="menu = false" href="/cv.pdf" download x-text="t('downloadCv')">Download CV</a>
+        <a @click="menu = false" href="cv.pdf" target="_blank" x-text="t('downloadCv')">View CV</a>
       </div>
       <!-- Language Switcher Mobile -->
       <div class="mt-4 flex items-center gap-2 border-t border-ink pt-4">
@@ -173,8 +173,8 @@
             <a href="#work" class="border border-ink bg-ink px-6 py-4 text-xs font-black uppercase tracking-wide text-paper shadow-hardSm transition hover:-translate-x-1 hover:-translate-y-1" x-text="t('btnProjects')">
               View projects
             </a>
-            <a href="/cv.pdf" download class="border border-ink bg-acid px-6 py-4 text-xs font-black uppercase tracking-wide shadow-hardSm transition hover:-translate-x-1 hover:-translate-y-1" x-text="t('downloadCv')">
-              Download CV
+            <a href="cv.pdf" target="_blank" class="border border-ink bg-acid px-6 py-4 text-xs font-black uppercase tracking-wide shadow-hardSm transition hover:-translate-x-1 hover:-translate-y-1" x-text="t('downloadCv')">
+              View CV
             </a>
             <a href="#contact" class="border border-ink bg-paper px-6 py-4 text-xs font-black uppercase tracking-wide shadow-hardSm transition hover:-translate-x-1 hover:-translate-y-1 hover:bg-ink hover:text-paper" x-text="t('btnContact')">
               Contact
@@ -433,20 +433,7 @@
               </article>
             </div>
 
-            <!-- Certifications Subsection -->
-            <div class="mt-12 mb-8 flex items-center justify-between border-b border-ink pb-4">
-              <h3 class="text-3xl font-black tracking-[-0.04em]" x-text="t('expCertifications')">Certifications</h3>
-            </div>
 
-            <div class="space-y-6">
-              <template x-for="cert in certifications" :key="cert.title.en">
-                <article class="border-l-4 rtl:border-l-0 rtl:border-r-4 border-ink pl-5 rtl:pl-0 rtl:pr-5">
-                  <p class="text-xs font-black uppercase tracking-wide text-muted" x-text="cert.date[lang]"></p>
-                  <h4 class="mt-2 text-xl font-black leading-tight" x-text="cert.title[lang]"></h4>
-                  <p class="mt-2 text-sm font-semibold leading-6 text-muted" x-text="cert.issuer[lang]"></p>
-                </article>
-              </template>
-            </div>
           </div>
 
           <div class="bg-paper p-6 sm:p-8">
@@ -623,8 +610,7 @@
         },
         projects: window.portfolioProjects,
         selectedProject: null,
-        stack: window.portfolioStack,
-        certifications: window.portfolioCertifications
+        stack: window.portfolioStack
       }
     }
   </script>

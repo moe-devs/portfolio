@@ -5,7 +5,7 @@ window.portfolioTranslations = {
     navExperience: "Experience",
     navStory: "Story",
     navContact: "Contact",
-    downloadCv: "Download CV",
+    downloadCv: "View CV",
     available: "Available for software engineer roles",
     heroTitle1: "Mohamed Bourezzoug",
     heroTitle2: "Software Engineer",
@@ -93,7 +93,7 @@ window.portfolioTranslations = {
     navExperience: "Expérience",
     navStory: "Histoire",
     navContact: "Contact",
-    downloadCv: "Télécharger le CV",
+    downloadCv: "Voir le CV",
     available: "Disponible pour des postes d'ingénieur logiciel",
     heroTitle1: "Mohamed Bourezzoug",
     heroTitle2: "Ingénieur Logiciel",
@@ -181,14 +181,14 @@ window.portfolioTranslations = {
     navExperience: "الخبرة المهنية",
     navStory: "نبذة عني",
     navContact: "اتصل بي",
-    downloadCv: "تحميل السيرة الذاتية",
+    downloadCv: "عرض السيرة الذاتية",
     available: "متاح للعمل كمهندس برمجيات",
     heroTitle1: "محمد بورزوك",
     heroTitle2: "مهندس برمجيات",
     heroSub: "أقوم ببناء تطبيقات ويب حديثة، وتطبيقات هاتفية، وأنظمة خلفية، ولوحات تحكم، وواجهات برمجة تطبيقات (APIs)، وأدوات تحليل البيانات.",
     btnProjects: "تصفح المشاريع",
     btnContact: "اتصل بي",
-    devCardLabel: "بطاقة_المطور.ملف",
+    devCardLabel: "developer.card",
     devCardRole: "مهندس برمجيات",
     devCardTitle: "تطبيقات ويب متكاملة، تطبيقات هاتف، برمجيات بيانات وذكاء اصطناعي.",
     devCardStatus: "متاح",
@@ -447,6 +447,7 @@ window.portfolioProjects = [
     block: 'bg-acid'
   },
   {
+    title: 'Nitroshift — Laravel Platform',
     title: 'Association Oum Keltoum',
     type: { en: 'Association website', fr: "Site d'association", ar: "موقع جمعية" },
     short: {
@@ -511,80 +512,54 @@ window.portfolioProjects = [
 window.portfolioStack = [
   {
     no: '01',
-    title: { en: 'Frontend engineering', fr: 'Génie Frontend', ar: 'هندسة الواجهات الأمامية' },
+    title: { en: 'Programming Languages', fr: 'Langages de programmation', ar: 'لغات البرمجة' },
     text: {
-      en: 'Responsive interfaces, clean UI systems, reusable components, performance optimization, and modern user experiences.',
-      fr: "Interfaces réactives, systèmes UI épurés, composants réutilisables, optimisation des performances et expériences modernes.",
-      ar: "واجهات متجاوبة، أنظمة واجهة مستخدم نظيفة، مكونات قابلة لإعادة الاستخدام، تحسين الأداء وتجارب مستخدم حديثة."
+      en: 'Core programming languages for scripting, backend development, runtime environments, and logic pipelines.',
+      fr: 'Langages de programmation principaux pour le script, le backend, les environnements d\'exécution et le logique.',
+      ar: 'لغات البرمجة الأساسية للسكربتات، وتطوير الأنظمة الخلفية، وبيئات التشغيل والمنطق.'
     },
-    tools: ['HTML', 'Tailwind', 'Alpine.js', 'React', 'Vue', 'Angular']
+    tools: ['PHP', 'Java', 'JavaScript', 'Node.js', 'Python']
   },
   {
     no: '02',
-    title: { en: 'Backend & APIs', fr: 'Backend & API', ar: 'الواجهة الخلفية وواجهات البرمجة' },
+    title: { en: 'Backend Frameworks', fr: 'Frameworks Backend', ar: 'أطر عمل الواجهة الخلفية' },
     text: {
-      en: 'Backend logic, authentication, dashboards, databases, secure API design, integrations, and scalable application structure.',
-      fr: "Logique backend, authentification, tableaux de bord, bases de données, API sécurisées et architecture évolutive.",
-      ar: "منطق الواجهة الخلفية، نظام تسجيل الدخول، لوحات التحكم، قواعد البيانات، تصميم واجهات برمجة آمنة، التكامل وبنية تطبيقات قابلة للتوسع."
+      en: 'Modular backend frameworks used to construct secure REST APIs, enterprise architectures, and robust web applications.',
+      fr: 'Frameworks backend modulaires pour construire des API REST sécurisées, des architectures d\'entreprise et des applications robustes.',
+      ar: 'أطر عمل خلفية مجزأة تستخدم لبناء واجهات برمجة تطبيقات REST آمنة، وبنيات المؤسسات، وتطبيقات ويب قوية.'
     },
-    tools: ['Laravel', 'PHP', 'Java', 'Spring Boot', 'Express.js', 'REST', 'GraphQL']
+    tools: ['Laravel', 'Spring Boot', 'Express.js']
   },
   {
     no: '03',
-    title: { en: 'Data science foundations', fr: 'Bases en Data Science', ar: 'أساسيات علوم البيانات' },
+    title: { en: 'Frontend & CMS', fr: 'Frontend & CMS', ar: 'الواجهة الأمامية وأنظمة إدارة المحتوى' },
     text: {
-      en: 'Data analysis and visualization projects using Python, with practical knowledge of data processing, SQL, and analytical workflows.',
-      fr: "Projets d'analyse et de visualisation de données avec Python, traitement de données, SQL et workflows analytiques.",
-      ar: "مشاريع تحليل وتصوير البيانات باستخدام بايثون، مع معرفة عملية بمعالجة البيانات، SQL، ومسارات العمل التحليلية."
+      en: 'Modern reactive frameworks, CSS processors, and Content Management Systems (CMS) for building custom stores and user interfaces.',
+      fr: 'Frameworks réactifs modernes, processeurs CSS et systèmes de gestion de contenu (CMS) pour concevoir des boutiques et interfaces sur mesure.',
+      ar: 'أطر عمل تفاعلية حديثة، ومعالجات CSS، وأنظمة إدارة المحتوى (CMS) لبناء واجهات ومتاجر مخصصة.'
     },
-    tools: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'SQL', 'MySQL', 'MongoDB']
+    tools: ['React', 'Alpine.js', 'Tailwind CSS', 'Angular', 'WordPress', 'Shopify']
   },
   {
     no: '04',
-    title: { en: 'Mobile, AI & delivery', fr: 'Mobile, IA & Déploiement', ar: 'الهاتف، الذكاء الاصطناعي والنشر' },
+    title: { en: 'DevOps & Cloud', fr: 'DevOps & Cloud', ar: 'DevOps & Cloud' },
     text: {
-      en: 'Mobile app workflows, AI API integrations, LLM experiments, Docker basics, Git workflows, hosting, deployment, and production debugging.',
-      fr: "Flux d'applications mobiles, intégration d'API IA, Docker, Git, hébergement, déploiement et débogage en production.",
-      ar: "مسارات عمل تطبيقات الهاتف، تكاملات واجهات برمجة الذكاء الاصطناعي، تجارب LLM، أساسيات دوكر (Docker)، سير عمل جيت (Git)، الاستضافة، النشر والتصحيح."
+      en: 'Containerization, orchestration engine deployment, automated continuous integration (CI/CD) pipelines, cloud hosting and configuration.',
+      fr: 'Conteneurisation, déploiement d\'orchestration, pipelines d\'intégration continue (CI/CD) automatisés, hébergement et configuration cloud.',
+      ar: 'الحاويات، نشر أدوات التنسيق، مسارات التكامل والنشر المستمر (CI/CD) المؤتمتة، والاستضافة السحابية.'
     },
-    tools: ['React Native', 'OpenAI API', 'Claude AI', 'Docker', 'GitHub', 'Firebase', 'Hostinger']
+    tools: ['Docker', 'Kubernetes', 'GitHub Actions', 'GitLab CI/CD', 'Firebase']
+  },
+  {
+    no: '05',
+    title: { en: 'Data Science & AI', fr: 'Data Science & IA', ar: 'علوم البيانات والذكاء الاصطناعي' },
+    text: {
+      en: 'Relational database querying, statistical calculations, analytics, autonomous workflow automations, and LLM integrations.',
+      fr: 'Requêtes de bases de données relationnelles, calculs statistiques, analyses, automatisations de flux autonomes et intégrations LLM.',
+      ar: 'الاستعلام عن قواعد البيانات العلاقة، الحسابات الإحصائية، التحليلات، أتمتة مسارات العمل الذاتية، وتكاملات LLM.'
+    },
+    tools: ['SQL', 'MongoDB', 'Python', 'Pandas', 'NumPy', 'APIs LLM (OpenAI)', 'n8n', 'Zapier']
   }
 ];
 
-window.portfolioCertifications = [
-  {
-    title: { en: 'Red Hat System Administration I (RH124)', fr: 'Red Hat System Administration I (RH124)', ar: 'إدارة أنظمة ريد هات 1 (RH124)' },
-    date: { en: 'Feb. 2025 — Apr. 2025', fr: 'Fév. 2025 — Avr. 2025', ar: 'فبراير 2025 — أبريل 2025' },
-    issuer: { en: 'Red Hat Academy', fr: 'Red Hat Academy', ar: 'أكاديمية ريد هات' }
-  },
-  {
-    title: { en: 'Intro to Docker', fr: 'Intro to Docker', ar: 'مقدمة في دوكر (Docker)' },
-    date: { en: 'Jan. 2025 — Feb. 2025', fr: 'Jan. 2025 — Fév. 2025', ar: 'يناير 2025 — فبراير 2025' },
-    issuer: { en: 'Le Wagon', fr: 'Le Wagon', ar: 'لو واغون (Le Wagon)' }
-  },
-  {
-    title: { en: 'Program with Java', fr: 'Programmer avec Java', ar: 'البرمجة بلغة جافا' },
-    date: { en: 'Mar. 2023 — Jun. 2023', fr: 'Mar. 2023 — Juin 2023', ar: 'مارس 2023 — يونيو 2023' },
-    issuer: { en: 'OpenClassrooms', fr: 'OpenClassrooms', ar: 'أوبن كلاس رومز (OpenClassrooms)' }
-  },
-  {
-    title: { en: 'Create a website with PHP & MySQL', fr: 'Créer un site web avec PHP et MySQL', ar: 'إنشاء موقع ويب باستخدام PHP و MySQL' },
-    date: { en: 'Dec. 2022 — Mar. 2023', fr: 'Déc. 2022 — Mar. 2023', ar: 'ديسمبر 2022 — مارس 2023' },
-    issuer: { en: 'OpenClassrooms', fr: 'OpenClassrooms', ar: 'أوبن كلاس رومز (OpenClassrooms)' }
-  },
-  {
-    title: { en: 'Program with JavaScript', fr: 'Programmer avec JavaScript', ar: 'البرمجة بلغة جافا سكريبت' },
-    date: { en: 'Sep. 2022 — Dec. 2022', fr: 'Sept. 2022 — Déc. 2022', ar: 'سبتمبر 2022 — ديسمبر 2022' },
-    issuer: { en: 'OpenClassrooms', fr: 'OpenClassrooms', ar: 'أوبن كلاس رومز (OpenClassrooms)' }
-  },
-  {
-    title: { en: 'Responsive Web Design', fr: 'Design web responsive', ar: 'تصميم مواقع الويب المتجاوبة' },
-    date: { en: 'Mar. 2022 — Jun. 2022', fr: 'Mar. 2022 — Juin 2022', ar: 'مارس 2022 — يونيو 2022' },
-    issuer: { en: 'freeCodeCamp', fr: 'freeCodeCamp', ar: 'فري كود كامب (freeCodeCamp)' }
-  },
-  {
-    title: { en: 'Front End Development Libraries', fr: 'Front End Development Libraries (React, Redux, Sass, Bootstrap, jQuery)', ar: 'مكتبات تطوير الواجهة الأمامية' },
-    date: { en: 'Jun. 2022 — Sep. 2022', fr: 'Juin 2022 — Sept. 2022', ar: 'يونيو 2022 — سبتمبر 2022' },
-    issuer: { en: 'freeCodeCamp', fr: 'freeCodeCamp', ar: 'فري كود كامب (freeCodeCamp)' }
-  }
-];
+window.portfolioCertifications = [];
